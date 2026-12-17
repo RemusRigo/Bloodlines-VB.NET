@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 <PropertyGroup>
    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -26,20 +26,10 @@
    <PlatformTarget>$(Platform)</PlatformTarget>
 </PropertyGroup>
 
+<!-- The UI icons are drawn with the Segoe MDL2 Assets font (Windows 10/11), so only these images are embedded -->
 <ItemGroup>
    <EmbeddedResource Include="Res\PayPal.png" LogicalName="PayPal.png" />
    <EmbeddedResource Include="Res\Revolut.png" LogicalName="Revolut.png" />
-   <EmbeddedResource Include="Res\New.png" LogicalName="New.png" />
-   <EmbeddedResource Include="Res\Open.png" LogicalName="Open.png" />
-   <EmbeddedResource Include="Res\Person.png" LogicalName="Person.png" />
-   <EmbeddedResource Include="Res\ListMembers.png" LogicalName="ListMembers.png" />
-   <EmbeddedResource Include="Res\Tree.png" LogicalName="Tree.png" />
-   <EmbeddedResource Include="Res\Print.png" LogicalName="Print.png" />
-   <EmbeddedResource Include="Res\Export.png" LogicalName="Export.png" />
-   <EmbeddedResource Include="Res\Settings.png" LogicalName="Settings.png" />
-   <EmbeddedResource Include="Res\Prev.png" LogicalName="Prev.png" />
-   <EmbeddedResource Include="Res\Next.png" LogicalName="Next.png" />
-   <EmbeddedResource Include="Res\Add.png" LogicalName="Add.png" />
 </ItemGroup>
 
 <!-- .NET Framework 4.8 has no built-in System.Text.Json; the NuGet package writes/reads the exact same JSON -->
@@ -93,11 +83,6 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Modules\" />
-    <Folder Include="API\" />
   </ItemGroup>
 
 </Project>
