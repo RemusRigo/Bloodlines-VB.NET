@@ -1,7 +1,10 @@
 # Bloodlines
 Bloodlines: a Windows family tree app
 
-![Screenshot](https://github.com/RemusRigo/Bloodlines-VB.NET/blob/main/Screenshots/Screenshot1.png)
+![Screenshot](https://github.com/RemusRigo/Bloodlines-VB.NET/blob/main/Screenshots/Screenshot1.png)<br>
+![Screenshot](https://github.com/RemusRigo/Bloodlines-VB.NET/blob/main/Screenshots/Screenshot2.png)<br>
+![Screenshot](https://github.com/RemusRigo/Bloodlines-VB.NET/blob/main/Screenshots/Screenshot3.png)<br>
+![Screenshot](https://github.com/RemusRigo/Bloodlines-VB.NET/blob/main/Screenshots/Screenshot4.png)
 
 
 
