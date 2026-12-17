@@ -346,8 +346,7 @@ Public Class ucTreeChart
       For Each p As Person In Tree.People.Where(Function(x) Not HasParents(x)).OrderBy(Function(x) x.ID)
          Dim marriedIn As Boolean = p.Relationships.Any(Function(r)
                                                            Dim sp As Person = Nothing
-                                                           Return Relationship.IsCouple(r.Type) AndAlso
-                                                                  _byId.TryGetValue(r.RelativeID, sp) AndAlso HasParents(sp)
+                                                           Return Relationship.IsCouple(r.Type) AndAlso _byId.TryGetValue(r.RelativeID, sp) AndAlso HasParents(sp)
                                                         End Function)
          If Not marriedIn Then addRoot(p)
       Next
@@ -376,14 +375,11 @@ Public Class ucTreeChart
 
    ' Recursively builds the ancestor side. Each ancestor is shown with their partners, except
    ' the child's other parent (`coParents`), who's already drawn beside them as a parent.
-   Private Function BuildUp(p As Person, depth As Integer, path As HashSet(Of Integer),
-                            Optional coParents As HashSet(Of Integer) = Nothing) As Node
+   Private Function BuildUp(p As Person, depth As Integer, path As HashSet(Of Integer), Optional coParents As HashSet(Of Integer) = Nothing) As Node
       Dim n As Node = NewNode(p, skip:=coParents)
       If depth >= MaxDepth OrElse Not path.Add(p.ID) Then Return n
 
-      Dim parentRels As List(Of Relationship) = p.Relationships.
-            Where(Function(x) Relationship.IsParent(x.Type)).
-            OrderBy(Function(x) x.Type).ToList()
+      Dim parentRels As List(Of Relationship) = p.Relationships.Where(Function(x) Relationship.IsParent(x.Type)).OrderBy(Function(x) x.Type).ToList()
       Dim parentIds As New HashSet(Of Integer)(parentRels.Select(Function(x) x.RelativeID))
       Dim added As New HashSet(Of Integer)
       For Each r As Relationship In parentRels

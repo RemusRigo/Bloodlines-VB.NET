@@ -57,6 +57,7 @@ See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation a
 
 ## 🗺️ Roadmap
 
+* 2026-12-12: Mod: Change UI
 * 2026-11-26: Fix: IDE error for multiple frameworks
 * 2026-11-26: Add: .NET 4.8 framework
 * 2026-11-21: Fix: Dates before 1753 so the app doesn't crash

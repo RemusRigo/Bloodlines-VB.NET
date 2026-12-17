@@ -39,11 +39,15 @@ Public Class FamilyTree
       End Get
    End Property
 
+   '-----------------------------------------------------------------------------------------------
+   ' Constructor
    ' Required by JsonSerializer and by Load()'s "new empty tree" fallbacks.
    Public Sub New()
    End Sub
 
-   ' Declare a tree by name; its file lives at <StartupPath>\Trees\<treeName>.json
+   '-----------------------------------------------------------------------------------------------
+   ' Create a new tree with the given name, which is used to determine the file path.
+   ' <StartupPath>\Trees\<treeName>.json
    Public Sub New(treeName As String)
       If String.IsNullOrWhiteSpace(treeName) Then
          Throw New ArgumentException("A tree name is required.", NameOf(treeName))
@@ -64,6 +68,7 @@ Public Class FamilyTree
       End Get
    End Property
 
+   '-----------------------------------------------------------------------------------------------
    ' Full path of the person's photo, or Nothing when there isn't one.
    Public Function FindPhoto(personId As Integer) As String
       Dim folder As String = PhotoFolder
@@ -75,7 +80,8 @@ Public Class FamilyTree
       Return Nothing
    End Function
 
-   ' Copies the chosen image into the photo folder as <person ID>.png (converting any format).
+   '-----------------------------------------------------------------------------------------------
+   ' SavePhoto: Copies the chosen image into the photo folder as <person ID>.png (converting any format).
    Public Sub SavePhoto(personId As Integer, sourceFile As String)
       Dim folder As String = PhotoFolder
       If folder Is Nothing Then
@@ -113,7 +119,8 @@ Public Class FamilyTree
       End Using
    End Sub
 
-   ' Bare names of every tree file in TreesFolder, sorted.
+   '-----------------------------------------------------------------------------------------------
+   ' ListTrees: Returns bare names of every tree file in TreesFolder, sorted.
    Public Shared Function ListTrees() As List(Of String)
       Dim names As New List(Of String)
       If Directory.Exists(TreesFolder) Then
@@ -125,10 +132,13 @@ Public Class FamilyTree
       Return names
    End Function
 
+   '-----------------------------------------------------------------------------------------------
+   ' FindPerson: Returns the Person with the given ID, or Nothing if not found.
    Public Function FindPerson(personId As Integer) As Person
       Return People.FirstOrDefault(Function(p) p.ID = personId)
    End Function
 
+   '-----------------------------------------------------------------------------------------------
    ' Deletes every stored photo of the person (any extension).
    Public Sub DeletePhoto(personId As Integer)
       Dim file As String = FindPhoto(personId)
@@ -138,6 +148,7 @@ Public Class FamilyTree
       Loop
    End Sub
 
+   '-----------------------------------------------------------------------------------------------
    ' Removes the person, every relationship that points to them, and their photo.
    Public Sub RemovePerson(personId As Integer)
       People.RemoveAll(Function(p) p.ID = personId)
@@ -151,11 +162,14 @@ Public Class FamilyTree
       End Try
    End Sub
 
+   '-----------------------------------------------------------------------------------------------
+   ' NextID: Returns a new ID that is not used by any existing person.
    Public Function NextID() As Integer
       If People.Count = 0 Then Return 1
       Return People.Max(Function(p) p.ID) + 1
    End Function
 
+   '----------------------------------------------------------------------------------------------
    ' A child is anyone who lists me as their Father or Mother
    Public Function GetChildren(personId As Integer) As List(Of Person)
       Return People.Where(Function(p) p.Relationships.Any(Function(r) r.RelativeID = personId AndAlso (r.Type = RelationType.Father OrElse r.Type = RelationType.Mother))).ToList()

@@ -181,8 +181,7 @@ Public Class FlatButton
          Select Case Kind
             Case FlatButtonKind.Primary : Return (Color.FromArgb(226, 180, 186), Color.White, Color.Empty)
             Case FlatButtonKind.Nav : Return (parentBack, Color.FromArgb(90, 102, 122), Color.Empty)
-            Case FlatButtonKind.Secondary, FlatButtonKind.Danger, FlatButtonKind.Segment
-               Return (Theme.Surface, Color.FromArgb(180, 186, 196), Theme.Border)
+            Case FlatButtonKind.Secondary, FlatButtonKind.Danger, FlatButtonKind.Segment : Return (Theme.Surface, Color.FromArgb(180, 186, 196), Theme.Border)
             Case Else : Return (parentBack, Color.FromArgb(180, 186, 196), Color.Empty)
          End Select
       End If

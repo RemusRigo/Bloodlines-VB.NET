@@ -1,8 +1,7 @@
 '--------------------------------------------------------------------------------------------------
-' Bloodlines v2: PhotoBox.vb: a person's photo with rounded corners (or a silhouette when there
-'    is none), with a "click to change" hint on hover.
+' Bloodlines v2: PhotoBox.vb: a person's photo with rounded corners (or a silhouette when there is none), with a "click to change" hint on hover.
 '    © 2026 Remus Rigo
-'       v2.0.20261214
+'       v2.0.20261217
 '--------------------------------------------------------------------------------------------------
 
 Imports System.ComponentModel
@@ -16,8 +15,7 @@ Public Class PhotoBox
    Private _accent As Color = Theme.UnknownColor
 
    Public Sub New()
-      SetStyle(ControlStyles.UserPaint Or ControlStyles.AllPaintingInWmPaint Or ControlStyles.OptimizedDoubleBuffer Or
-               ControlStyles.ResizeRedraw, True)
+      SetStyle(ControlStyles.UserPaint Or ControlStyles.AllPaintingInWmPaint Or ControlStyles.OptimizedDoubleBuffer Or ControlStyles.ResizeRedraw, True)
       Size = New Size(180, 220)
       Font = UiFont(9F)
       Cursor = Cursors.Hand
