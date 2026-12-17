@@ -37,17 +37,17 @@ See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation a
 
 ## 🛠️ Statistics
 
-![VB.NET](https://img.shields.io/badge/Language-VB.NET-blue)
+![Lang](https://img.shields.io/badge/Language-VB.NET-blue)
 <br>
 ![API](https://img.shields.io/badge/API-User32-lightblue)
 <br>
-![.NET4.8](https://img.shields.io/badge/Runtime-.NET%204.8-lightblue)
-![.NET8.0](https://img.shields.io/badge/Runtime-.NET%208.0-lightblue)
-![.NET10.0](https://img.shields.io/badge/Runtime-.NET%2010.0-lightblue)
+![Runtime](https://img.shields.io/badge/Runtime-.NET%204.8-lightblue)
+![Runtime](https://img.shields.io/badge/Runtime-.NET%208.0-lightblue)
+![Runtime](https://img.shields.io/badge/Runtime-.NET%2010.0-lightblue)
 <br>
-![VS](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
+![IDE](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
 <br>
-![JSON](https://img.shields.io/badge/File-JSON-yellow)
+![File](https://img.shields.io/badge/File-JSON-yellow)
 <br>
 ![status](https://img.shields.io/badge/status-completed-brightgreen)
 <br>
