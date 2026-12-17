@@ -1,20 +1,9 @@
-﻿'--------------------------------------------------------------------------------------------------
+'--------------------------------------------------------------------------------------------------
 ' About form
 '    © 2026 Remus Rigo
-'       v1.1.20261110
+'       v2.0.20261214
 '--------------------------------------------------------------------------------------------------
 Public Class frmAbout
-
-   '-----------------------------------------------------------------------------------------------
-   ' LoadImage: Load an image from the assembly resources. Return Nothing if the resource is missing.
-   Friend Shared Function LoadImage(name As String) As Image
-      Using res = GetType(frmAbout).Assembly.GetManifestResourceStream(name)
-         If res Is Nothing Then Return Nothing
-         Using img = Image.FromStream(res)
-            Return New Bitmap(img)
-         End Using
-      End Using
-   End Function
 
    '-----------------------------------------------------------------------------------------------
    ' frmAbout: Load
